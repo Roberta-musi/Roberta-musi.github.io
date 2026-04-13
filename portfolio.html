@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roberta Musi-Sambat Nkweti — Data Scientist & AI Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #00e5a0;
+      --accent2: #7b6ef6;
+      --text: #f0efe8;
+      --muted: #7a7a8c;
+      --syne: 'Syne', sans-serif;
+      --dm: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--dm);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--syne); font-weight: 800; font-size: 1.1rem;
+      letter-spacing: -0.02em; color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: 0.875rem; text-decoration: none;
+      transition: color 0.2s; letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+      top: 10%; left: -10%;
+      border-radius: 50%;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(123,110,246,0.1) 0%, transparent 70%);
+      bottom: 0; right: 5%;
+      border-radius: 50%;
+    }
+    .grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; max-width: 780px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,160,0.08); border: 0.5px solid rgba(0,229,160,0.25);
+      color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    h1 {
+      font-family: var(--syne); font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.05; letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .line2 { color: var(--accent); }
+    h1 .line3 { color: var(--muted); font-weight: 600; }
+    .hero-desc {
+      font-size: 1.1rem; color: var(--muted); max-width: 540px;
+      margin-bottom: 2.5rem; line-height: 1.8;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 400; }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0a0a0f;
+      font-family: var(--dm); font-weight: 500; font-size: 0.9rem;
+      padding: 0.85rem 2rem; border-radius: 8px; border: none;
+      text-decoration: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,160,0.25); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      font-family: var(--dm); font-weight: 400; font-size: 0.9rem;
+      padding: 0.85rem 2rem; border-radius: 8px;
+      border: 0.5px solid var(--border);
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+    /* STATS BAR */
+    .stats-bar {
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--surface);
+      display: flex; justify-content: center;
+      gap: 0; overflow-x: auto;
+    }
+    .stat-item {
+      flex: 1; min-width: 160px; max-width: 220px;
+      padding: 1.75rem 2rem;
+      border-right: 0.5px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--syne); font-weight: 700; font-size: 2rem;
+      color: var(--accent); display: block; line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem; font-weight: 500;
+    }
+    h2 {
+      font-family: var(--syne); font-weight: 700;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing: -0.02em; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-intro { color: var(--muted); max-width: 520px; margin-bottom: 3.5rem; font-size: 1rem; line-height: 1.8; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; }
+    .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--text); font-weight: 400; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+    .tag {
+      font-size: 0.75rem; padding: 5px 14px; border-radius: 100px;
+      border: 0.5px solid var(--border); color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .skills-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .skill-item { }
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; }
+    .skill-name { color: var(--text); }
+    .skill-pct { color: var(--accent); font-family: var(--syne); font-weight: 600; }
+    .skill-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 1.2s ease; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer; text-decoration: none; display: block;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover { border-color: rgba(0,229,160,0.2); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured { border-color: rgba(0,229,160,0.15); grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .project-badge {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 1rem; font-weight: 500;
+    }
+    .badge-featured { background: rgba(0,229,160,0.1); color: var(--accent); border: 0.5px solid rgba(0,229,160,0.2); }
+    .badge-ml { background: rgba(123,110,246,0.1); color: #a89af8; border: 0.5px solid rgba(123,110,246,0.2); }
+    .badge-nlp { background: rgba(255,180,0,0.08); color: #f5b830; border: 0.5px solid rgba(255,180,0,0.15); }
+    .badge-cv { background: rgba(255,100,80,0.08); color: #ff8070; border: 0.5px solid rgba(255,100,80,0.15); }
+    .project-title { font-family: var(--syne); font-weight: 700; font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--text); }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack-pill {
+      font-size: 0.7rem; padding: 3px 10px; border-radius: 4px;
+      background: rgba(255,255,255,0.04); color: var(--muted);
+      border: 0.5px solid var(--border); letter-spacing: 0.03em;
+    }
+    .project-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .project-link {
+      font-size: 0.8rem; color: var(--accent); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 0.7; }
+    .project-visual {
+      background: linear-gradient(135deg, rgba(0,229,160,0.05), rgba(123,110,246,0.08));
+      border: 0.5px solid var(--border); border-radius: 12px;
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--syne); font-size: 3rem; color: rgba(0,229,160,0.3);
+      letter-spacing: -0.05em; font-weight: 800;
+    }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; max-width: 700px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 0.5px solid var(--border); }
+    .timeline-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -2.45rem; top: 8px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+    }
+    .timeline-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .timeline-role { font-family: var(--syne); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .timeline-org { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .timeline-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+    /* CONTACT */
+    .contact-section { background: var(--surface); border-top: 0.5px solid var(--border); }
+    .contact-inner { max-width: 600px; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--card); border: 0.5px solid var(--border); border-radius: 12px;
+      text-decoration: none; color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-item:hover { border-color: rgba(0,229,160,0.3); transform: translateX(4px); }
+    .contact-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(0,229,160,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 18px; height: 18px; fill: var(--accent); }
+    .contact-label { font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 2px; }
+    .contact-value { font-size: 0.95rem; font-weight: 400; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem; text-align: center;
+      border-top: 0.5px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+      .project-visual { display: none; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">[YN]<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">Available for opportunities</div>
+      <h1>
+        Aspiring<br>
+        <span class="line2">Data Scientist.</span><br>
+        <span class="line3">AI Builder.</span>
+      </h1>
+      <p class="hero-desc">
+        I build <strong>intelligent systems</strong> that solve real African problems —
+        from preserving indigenous Cameroonian languages with AI to advocating
+        for <strong>youth through data and technology.</strong>
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View my work</a>
+        <a href="#contact" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">11</span>
+      <span class="stat-label">Languages in LinkuaKids</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">AI/ML Projects</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Years Advocacy</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">CMR</span>
+      <span class="stat-label">Based in Cameroon</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-tag">About me</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Data science with a<br>human purpose.</h2>
+        <p>
+          I'm <strong>Roberta Musi</strong>, an aspiring data scientist and AI builder
+          based in Bamenda, Cameroon. My work sits at the intersection of
+          machine learning, natural language processing, and social impact.
+        </p>
+        <p>
+          I collaborated in <strong>LinkuaKids</strong> — a project building speech recognition,
+          translation, and text-to-speech tools for 11 indigenous Cameroonian
+          languages. My goal is to ensure that AI speaks for every community,
+          not just the well-resourced ones.
+        </p>
+        <p>
+          Beyond code, I am a <strong>public speaker and youth advocate</strong>,
+          passionate about bringing data literacy and technology opportunity
+          to young Africans who are building the next generation of solutions
+          for their own communities.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Python</span>
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Youth Advocacy</span>
+          <span class="tag">Low-Resource AI</span>
+          <span class="tag">Community Building</span>
+        </div>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Python & Data Science</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Machine Learning (scikit-learn, PyTorch)</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">NLP & Speech Processing</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Data Visualisation</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">HTML / CSS / JavaScript</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Public Speaking & Communication</span><span class="skill-pct">95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="background: var(--surface); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
+    <p class="section-tag">Selected work</p>
+    <h2>Projects that matter.</h2>
+    <p class="section-intro">Each project solves a real problem. Click any card to view the code, demo, or write-up on GitHub.</p>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED -->
+      <a href="https://github.com/Roberta-musi/linkuakids" target="_blank" class="project-card featured">
+        <div>
+          <span class="project-badge badge-featured">Featured project</span>
+          <div class="project-title">LinkuaKids — Indigenous Language AI</div>
+          <p class="project-desc">
+            An AI-powered application building speech recognition (ASR),
+            text-to-speech (TTS), and translation for 11 indigenous
+            Cameroonian languages including Fulfulde, Ewondo, Bassa,
+            Duala, Lamnso, Bamoun, and more. Designed for children
+            and families in rural communities with offline-first architecture.
+          </p>
+          <div class="project-stack">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">Whisper</span>
+            <span class="stack-pill">Coqui TTS</span>
+            <span class="stack-pill">NLLB</span>
+            <span class="stack-pill">FastAPI</span>
+            <span class="stack-pill">React Native</span>
+            <span class="stack-pill">HuggingFace</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="project-link">View write-up →</a>
+          </div>
+        </div>
+        <div class="project-visual">LK</div>
+      </a>
+
+      <!-- PROJECT 2 — JobmateAI-->
+      <a href="https://github.com/Roberta-musi/JobmateAI--" target="_blank" class="project-card">
+        <span class="project-badge badge-ml">Machine Learning</span>
+        <div class="project-title">[JobmateAI]</div>
+        <p class="project-desc">
+          JobmateAI is a next-generation career and recruitment solution built to enhance efficiency,<br>
+          accuracy, and accessibility in the job ecosystem.The platform empowers job seekers <br>
+          with AI generated application documents,organized job tracking, opportunity discovery <br>
+          and structured interview preparation. For Hr teams, it provides automated screening, candidate scoring <br>
+          and a unified recruitment dashboard. Designed with a deep understanding of the African Market
+
+
+        </p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">FastAPI</span>
+          <span class="stack-pill">PostgresSQL, GPT-4o, Gemini,llama 3 for language</span>
+          <span class="stack-pill">next.js, Tailwind CSS, Vercel, Render, swagger</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825
+              -.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-
+              .72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23
+               1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.
+               925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.
+               27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.
+               12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1
+               .095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24
+                12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </a>
+
+      <!-- PROJECT 3 -->
+      <a href="https://github.com/Roberta-musi/loan-default-prediction" target="_blank" class="project-card">
+        <span class="project-badge badge-nlp">NLP</span>
+        <div class="project-title">loan-default-prediction</div>
+        <p class="project-desc">
+          A machine learning project that analyses loan application data to predict the probability <br>
+          of loan default using classification models
+        </p>
+        <div class="project-stack">
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">kaggle</span>
+          <span class="stack-pill">streamlit</span>
+          <span class="stack-pill">git</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-tag">Background</p>
+    <h2>Experience &amp;<br>Education.</h2>
+    <p class="section-intro">My journey through data science, AI, and community leadership.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">2024 — Present</div>
+        <div class="timeline-role">collaborator and AI Researcher</div>
+        <div class="timeline-org">LinkuaKids</div>
+        <p class="timeline-desc">
+          Designing and building an AI-powered multilingual application for
+          11 indigenous Cameroonian languages. Responsible for dataset strategy,
+          model selection, community partnerships, and product architecture.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">2022 — Present</div>
+        <div class="timeline-role">Youth Advocate & Public Speaker</div>
+        <div class="timeline-org">MIFALI, WFAC (NGOs) / women for a change cameroon(wfac)</div>
+        <p class="timeline-desc">
+          Delivered talks and workshops on youth empowerment, rights for the girl child, and
+          opportunity for young people across Cameroon. participated in the Bamenda community challenge(BCC) <br>
+          volunteered at Traitz tech, bambilli,  growing girls into Tech(GGIT), volunteered as secretary
+          <br>senior prefect girl(2021/2022) at Holy Rosary integrated Comprenhensive Technical college <br>
+          attended the Green coaching business program organised by IYBA WE4A and mountain Hub <br>
+          had the oppoturnity to talk to youths how they can turn plastic waste as a source of income
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">[2024] — [2026]</div>
+        <div class="timeline-role">[Degree / Certificate / Course]</div>
+        <div class="timeline-org">[University of Bamenda(NAHPI)/ simplilearn, gitkraken,cousera]</div>
+        <p class="timeline-desc">
+          certificate of participation in the school hackoverflow(NAHPI), project certificate from cousera <br>
+          (getting started with Microsoft power point) <br>
+          simplilearn skill up(certificate of completion of online course, python for beginers)
+          <br>Git certified by Gitkraken
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">2026</div>
+        <div class="timeline-role">predicting stress levels amongs youths using machine learning</div>
+        <div class="timeline-org">[Context]</div>
+        <p class="timeline-desc">
+          I did internship at SEED ,bamenda, datascience internship at TogetTech <br>
+          internship on database administration, training program on frontend development at Traitz Tech
+          mentorship program at Oppnergy 
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="contact-inner">
+      <p class="section-tag">Get in touch</p>
+      <h2>Let's build<br>something together.</h2>
+      <p class="section-intro" style="margin-bottom: 0;">
+        Open to data science roles, research collaborations, speaking
+        invitations, and partnerships around African language technology, 
+        volunteering and mentorship
+      </p>
+      <div class="contact-links">
+        <a href="mailto:musiroberta46@gmail.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">musiroberta46@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/roberta-musi-sambat-60272a354" target="_blank" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/roberta-musi-sambat</span>
+          </div>
+        </a>
+        <a href="https://github.com/Roberta-musi" target="_blank" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/Roberta-musi</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Roberta Musi · Bamenda, Cameroon · <span id="2026"></span></p>
+  </footer>
+
+  <script>
+    document.getElementById('2026').textContent = new Date(4).getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.style.opacity = '1';
+          el.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card, .timeline-item, .skill-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
